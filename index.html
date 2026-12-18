@@ -170,9 +170,10 @@ h1.name em{font-style:normal;color:var(--gold2)}
 .lb-count{font-weight:800;color:var(--gold2);font-size:14px;letter-spacing:.06em}
 .lb-close{width:44px;height:44px;border-radius:50%;background:var(--panel2);border:1px solid var(--line);font-size:19px}
 .lb-stage{flex:1;display:flex;align-items:center;justify-content:center;position:relative;padding:0 8px;min-height:0;touch-action:pan-y}
-.lb-stage .lb-photo{width:100%;height:100%;background-size:contain;background-position:center;background-repeat:no-repeat}
-.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;
-  background:rgba(255,255,255,.1);border:1px solid var(--line);font-size:22px;z-index:2;color:#fff}
+.lb-stage .lb-photo{width:100%;height:100%;background-size:contain;background-position:center;background-repeat:no-repeat;pointer-events:none}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:58px;height:76px;border-radius:999px;
+  background:rgba(3,8,10,.78);border:1px solid rgba(240,212,154,.75);font-size:36px;line-height:1;z-index:10;color:#fff;
+  pointer-events:auto;touch-action:manipulation;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.45)}
 .lb-prev{left:12px}.lb-next{right:12px}
 
 /* ---------- luxury gateway + premium finish ---------- */
@@ -800,8 +801,12 @@ document.addEventListener("keydown", function(e){
 });
 var touchX = null;
 var stage = document.getElementById("lbStage");
-stage.addEventListener("touchstart", function(e){ touchX = e.changedTouches[0].clientX; }, {passive:true});
+stage.addEventListener("touchstart", function(e){
+  if(e.target.closest(".lb-nav")){ touchX = null; return; }
+  touchX = e.changedTouches[0].clientX;
+}, {passive:true});
 stage.addEventListener("touchend", function(e){
+  if(e.target.closest(".lb-nav")){ touchX = null; return; }
   if(touchX === null) return;
   var dx = e.changedTouches[0].clientX - touchX;
   if(Math.abs(dx) > 45) step(dx < 0 ? 1 : -1);
