@@ -247,7 +247,7 @@ body{background:#04090b;background-image:radial-gradient(900px 520px at 85% -10%
 }
 }
 </style>
-<style>img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none;pointer-events:none}</style></head>
+<style>*{-webkit-touch-callout:none;}img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none;pointer-events:none}</style></head>
 <body data-section="gateway">
 
 <main id="app">
@@ -814,5 +814,5 @@ replaceNav({section:startSection, lb:false, depth:0});
 renderSection(startSection, false);
 hydrateAssets(document);
 </script>
-<script>document.addEventListener("contextmenu",e=>{if(e.target.closest("img,.cell,.gate-card,.p-cover,.p-avatar,.about-hero,.member-card,.lb-stage"))e.preventDefault()});document.addEventListener("dragstart",e=>{if(e.target.tagName==="IMG")e.preventDefault()});</script></body>
+<script>document.addEventListener("contextmenu",e=>e.preventDefault(),true);document.addEventListener("dragstart",e=>{if(e.target.tagName==="IMG")e.preventDefault()});</script></body>
 </html>
